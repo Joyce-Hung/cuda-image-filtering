@@ -1,0 +1,5 @@
+host_memory,direction,total_ns,count,min_ns,raw_mean_ns,estimated_image_mean_ns,estimated_bandwidth_GB_s,note
+Pageable,H2D,13486766,15,1536,899117.7333,963230.7143,17.41765057,H2D estimate assumes minimum is 100-byte weight copy
+Pageable,D2H,11099045,13,843705,853772.6923,853772.6923,19.65068238,"All copies are image-sized, per program flow"
+Pinned,H2D,4734779,15,1504,315651.9333,338091.0714,49.6233631,H2D estimate assumes minimum is 100-byte weight copy
+Pinned,D2H,4462140,13,341949,343241.5385,343241.5385,48.87874607,"All copies are image-sized, per program flow"

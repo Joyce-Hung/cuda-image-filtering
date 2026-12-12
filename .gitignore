@@ -1,0 +1,33 @@
+
+# Build artifacts
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+Makefile
+*.o
+*.a
+*.so
+*.exe
+
+# Nsight profiling raw files
+*.nsys-rep
+*.sqlite
+*.ncu-repz
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Demo artifacts
+demo/
+demo.mp4

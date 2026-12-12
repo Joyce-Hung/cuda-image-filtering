@@ -1,0 +1,23 @@
+
+NOTICE: Existing SQLite export found: results/separable_2048.sqlite
+        It is assumed file was previously exported from: results/separable_2048.nsys-rep
+        Consider using --force-export=true if needed.
+
+Processing [results/separable_2048.sqlite] with [/opt/nvidia/nsight-systems/2026.3.2/target-linux-x64/reports/cuda_gpu_kern_sum.py]... 
+
+ ** CUDA GPU Kernel Summary (cuda_gpu_kern_sum):
+
+ Time (%)  Total Time (ns)  Instances  Avg (ns)  Med (ns)  Min (ns)  Max (ns)  StdDev (ns)                                        Name                                      
+ --------  ---------------  ---------  --------  --------  --------  --------  -----------  --------------------------------------------------------------------------------
+     53.8          436,765         23  18,989.8  19,104.0    15,424    19,840        809.3  <unnamed>::blurHorizontalKernel(const float *, float *, const float *, int, int)
+     46.2          374,461         23  16,280.9  16,256.0    16,064    16,736        135.6  <unnamed>::blurVerticalKernel(const float *, float *, const float *, int, int)  
+
+Processing [results/separable_2048.sqlite] with [/opt/nvidia/nsight-systems/2026.3.2/target-linux-x64/reports/cuda_gpu_mem_time_sum.py]... 
+
+ ** CUDA GPU MemOps Summary (by Time) (cuda_gpu_mem_time_sum):
+
+ Time (%)  Total Time (ns)  Count  Avg (ns)   Med (ns)   Min (ns)  Max (ns)  StdDev (ns)           Operation          
+ --------  ---------------  -----  ---------  ---------  --------  --------  -----------  ----------------------------
+     53.4        4,637,654     15  309,176.9  330,621.0     1,536   335,773     85,159.5  [CUDA memcpy Host-to-Device]
+     46.6        4,049,370     13  311,490.0  310,589.0   309,693   315,805      2,068.4  [CUDA memcpy Device-to-Host]
+

@@ -1,0 +1,2 @@
+width,height,host_memory,kernel,cpu_ms,gpu_kernel_ms,gpu_total_ms,kernel_speedup,total_speedup,max_abs_error,mean_abs_error
+2048,2048,Pinned,Separable,64.2320833,273.2488928,0.7825106,0.235068046,82.08461751,3.576278687e-07,4.578847523e-08
