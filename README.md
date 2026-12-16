@@ -1,3 +1,4 @@
+[![CUDA Build](https://github.com/Joyce-Hung/cuda-image-filtering/actions/workflows/cuda-build.yml/badge.svg)](https://github.com/Joyce-Hung/cuda-image-filtering/actions/workflows/cuda-build.yml)
 # CUDA-Accelerated Image Filtering and Performance Analysis
 
 A CUDA-based image filtering project exploring GPU optimization,
@@ -36,7 +37,7 @@ This is an individual project. The work includes application design, CUDA kernel
 | `run_img.sh` | Processes the three sample images into the output directory. |
 | `profile_kernels.sh` | Collects hardware counters for Naive, Tiled, and Separable kernels. |
 
-The GPU kernels are `blurNaiveKernel`, `blurTiledKernel`, `blurHorizontalKernel`, and `blurVerticalKernel`. The separable mode launches the latter two in the same CUDA stream, so the vertical pass reads the completed horizontal result. Device memory and CUDA events are managed by helper classes. The staged processing and named source functions allow the grader to locate the corresponding code easily.
+The GPU kernels are `blurNaiveKernel`, `blurTiledKernel`, `blurHorizontalKernel`, and `blurVerticalKernel`. The separable mode launches the latter two in the same CUDA stream, so the vertical pass reads the completed horizontal result. Device memory and CUDA events are managed by helper classes.
 
 ## 3. Environment and dependencies
 
@@ -230,9 +231,13 @@ ncu --import results/ncu/tiled.ncu-repz --page details
 ncu --import results/ncu/separable.ncu-repz --page details
 ```
 
-## 9. Submission contents and reproducibility
+## 9. Rreproducibility
 
-Package the complete source, CMake configuration, README, preparation/build/run scripts, sample inputs, generated CPU/GPU outputs, benchmark CSVs, profiling reports, and the detailed performance analysis folder in **Final_Project.zip**. Include the original project statement of work (proposal) with the submission. The demonstration video should show the program running and the measured results; the commands in Section 5 reproduce the demonstration.
+The repository includes the complete source code, CMake configuration, build and execution scripts, sample input images, benchmark results, profiling data, and performance analysis.
+
+The commands provided in Section 5 can be used to build and run the project on a compatible CUDA-enabled system.
+
+The benchmark results and profiling reports were collected on an NVIDIA H100 80GB GPU using CUDA 12.9 on the Georgia Tech PACE-ICE environment. Performance results may vary depending on the GPU architecture, driver, and system configuration.
 
 | General grading criterion | Where to verify |
 |---|---|
