@@ -1,0 +1,36 @@
+
+name: CUDA Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+
+    container:
+      image: nvidia/cuda:12.9.1-devel-ubuntu22.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: |
+          apt-get update
+          apt-get install -y cmake
+
+      - name: Check CUDA compiler
+        run: nvcc --version
+
+      - name: Configure CMake
+        run: |
+          cmake -S . -B build \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_CUDA_ARCHITECTURES=90
+
+      - name: Build
+        run: cmake --build build --parallel 2
